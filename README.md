@@ -1,152 +1,181 @@
-Customer Support Text Embeddings Project
-📌 Project Overview
+# TWCS Hybrid Embedding Project (Word2Vec • FastText • GloVe) with Multi-Channel TextCNN
 
-This project focuses on building an end-to-end Natural Language Processing (NLP) pipeline to transform raw customer support tweets into meaningful numerical representations using multiple embedding techniques. The goal is to explore, compare, and visualize different text embedding methods while applying industry-standard machine learning practices.
+This project implements **three embedding techniques**—**Word2Vec**, **FastText**, and **GloVe (100d)**—and a **Hybrid Multi-Channel TextCNN** model to classify customer support tweets as:
 
-The project was developed as part of a semester project, emphasizing practical learning, experimentation, and real-world data handling.
+- **Inbound** (customer tweet)
+- **Outbound** (brand/support reply)
 
-🎯 Objectives
+It also includes **comparative plots** and a **Gradio UI** for real-time predictions.
 
-Convert unstructured text into numerical vectors using multiple embedding methods
+---
 
-Compare traditional and neural embedding techniques
+## Project Title
+**Hybrid Text Embedding Framework for Customer Support Tweet Classification**
 
-Visualize high-dimensional embeddings using dimensionality reduction
+---
 
-Build a lightweight machine learning model for downstream tasks
+## Dataset
+**Customer Support on Twitter (TWCS)**
 
-Deploy a simple UI for real-time prediction and experimentation
+- TWCS CSV path:
+  ```text
+  /kaggle/input/customer-support-on-twitter/twcs/twcs.csv
+GloVe path:
 
-🗂 Dataset
+text
+Copy code
+/kaggle/input/glove6b100dtxt/glove.6B.100d.txt
+Columns used:
 
-Dataset Name: Customer Support on Twitter
+text → tweet content
 
-Source: Kaggle
+inbound → label (True/False)
 
-File Used: twcs.csv
+Objective
+Predict whether a tweet is:
 
-Content: Customer–brand Twitter conversations
+Inbound (Customer Query)
 
-Features Used:
+Outbound (Brand Reply)
 
-text – tweet content
+using:
 
-author_id – tweet author identifier
+Word2Vec embeddings
 
-Due to the large size of the dataset, memory-safe sampling and chunk processing techniques were applied.
+FastText embeddings
 
-🧠 Techniques & Models Implemented
-🔹 Text Preprocessing
+GloVe embeddings
 
+Hybrid (multi-channel fusion of Word2Vec + FastText + GloVe)
+
+Methodology
+1) Data Preprocessing
 Lowercasing
 
-URL and punctuation removal
+URL removal
+
+Mention removal
+
+Noise removal (punctuation/symbols)
 
 Tokenization
 
-Noise reduction
+Padding/truncation to a fixed length
 
-🔹 Embedding Techniques
+2) Embeddings Implemented
+Word2Vec (100d) trained on a sampled portion of TWCS
 
-TF-IDF Vectorization
+FastText (100d) trained on a sampled portion of TWCS
 
-Word2Vec (CBOW)
+GloVe 6B (100d) loaded from pretrained vectors
 
-Word2Vec (Skip-Gram)
+3) Model Architecture
+TextCNN for single embedding variants
 
-GloVe Embeddings
+Hybrid Multi-Channel TextCNN for combined embeddings:
 
-FastText Embeddings
+Channel 1: Word2Vec embedding matrix
 
-🔹 Dimensionality Reduction & Visualization
+Channel 2: FastText embedding matrix
 
-PCA (Principal Component Analysis)
+Channel 3: GloVe embedding matrix
 
-t-SNE (t-Distributed Stochastic Neighbor Embedding)
+Feature fusion via concatenation + dense layers
 
-2D embedding visualization for interpretability
+4) Model Variants
+Word2Vec_TextCNN
 
-🔹 Machine Learning Model
+FastText_TextCNN
 
-Logistic Regression
+GloVe_TextCNN
 
-Used for lightweight, fast, and interpretable classification
+Hybrid_MultiChannel_TextCNN
 
-Optimized for low memory consumption
+Visualizations
+The notebook generates multiple plots, including:
 
-📊 Model Evaluation
+Composite PCA (Word2Vec vs FastText vs GloVe)
 
-Accuracy Score
+Composite t-SNE
 
-Precision, Recall, F1-Score (Classification Report)
+ROC curves comparison across models
 
-Visual analysis of embedding distributions
+Confusion matrix of the best-performing model
 
-🖥 User Interface
+Training/validation loss curves
 
-A simple and interactive Gradio-based web UI was developed to:
+Evaluation Metrics
+Accuracy
 
-Input custom text
+Precision / Recall / F1-score
 
-Generate predictions in real time
+ROC-AUC
 
-Display model confidence
+Confusion Matrix
 
-This enables easy testing without requiring backend expertise.
+Gradio UI (Frontend)
+What to Input
+Tweet Text (any customer support tweet)
 
-🛠 Tools & Technologies
+Model Selection (dropdown):
 
-Python
+Word2Vec_TextCNN
 
-Pandas, NumPy
+FastText_TextCNN
 
-Scikit-learn
+GloVe_TextCNN
 
-Gensim
+Hybrid_MultiChannel_TextCNN
 
-Matplotlib
+What You Get as Output
+Prediction: Inbound vs Outbound
 
-Gradio
+Inbound Probability: confidence score between 0 and 1
 
-Kaggle Notebook Environment
+Example Input
 
-🚀 Key Learnings
+text
+Copy code
+@AppleSupport I was charged twice for my subscription. Please assist.
+Example Output
 
-Efficient handling of large-scale text datasets
+text
+Copy code
+Prediction: Inbound (Customer Tweet)
+Inbound Probability: 0.92
+Installation
+bash
+Copy code
+pip install gensim tensorflow scikit-learn gradio pyarrow pandas numpy matplotlib
+How to Run
+Open the notebook in Kaggle (recommended) or locally
 
-Practical differences between embedding techniques
+Ensure TWCS dataset is available
 
-Memory optimization strategies in NLP pipelines
+Ensure GloVe 6B 100d file is available
 
-End-to-end ML workflow: preprocessing → modeling → evaluation → deployment
+Run notebook cells in order
 
-Translating academic concepts into industry-ready solutions
+Launch the Gradio UI from the final cell
 
-👥 Teamwork & Collaboration
+Outputs
+Generated during execution:
 
-This project was a collaborative effort emphasizing:
+Saved Word2Vec model: word2vec_100d.model
 
-Task distribution and coordination
+Saved FastText model: fasttext_100d.model
 
-Continuous learning and experimentation
+Converted GloVe file: glove.word2vec.txt
 
-Problem-solving under real computational constraints
+Best neural model: best_model.keras
 
-🙏 Acknowledgements
+Composite plots (displayed inside the notebook)
 
-We would like to sincerely thank Dr. Tanzila for her valuable mentorship and academic guidance throughout this project.
-Special appreciation to our senior Imran Ashraf for his continuous support, technical insights, and encouragement that significantly contributed to the success of this work.
+Live Gradio UI for predictions
 
-📌 Future Improvements
+Acknowledgment
+Completed under the mentorship of Dr. Tanzila, with continuous guidance from our senior Imran Ashraf.
 
-Train models on the full dataset using distributed or streaming techniques
-
-Integrate transformer-based embeddings (BERT, RoBERTa)
-
-Improve UI with dashboards and analytics
-
-Deploy as a cloud-based application
-
-📎 Conclusion
-
-This project provided hands-on experience with modern NLP embedding techniques, bridging the gap between theory and real-world applications. It strengthened our understanding of scalable ML systems and prepared us for advanced work in AI and data science.
+License
+This repository is intended for educational and academic purposes.
+Dataset usage follows Kaggle dataset terms and policies.
